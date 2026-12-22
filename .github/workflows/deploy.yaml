@@ -37,9 +37,9 @@ jobs:
 
       - name: Remove symlinks
         run: |
-          echo "== symlinks found in public: =="
+          echo "symlinks in public:"
           find public -type l -print -delete
-          echo "== remaining symlinks (should be none): =="
+          echo "remaining:"
           find public -type l
 
       - name: Upload artifact
