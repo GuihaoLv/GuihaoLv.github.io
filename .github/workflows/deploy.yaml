@@ -37,10 +37,7 @@ jobs:
 
       - name: Remove symlinks
         run: |
-          echo "symlinks in public:"
           find public -type l -print -delete
-          echo "remaining:"
-          find public -type l
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
