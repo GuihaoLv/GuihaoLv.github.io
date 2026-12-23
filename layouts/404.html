@@ -1,0 +1,11 @@
+{{- /*
+文件职责：404 页面。
+*/ -}}
+{{- define "main" -}}
+<div class="notfound container">
+    <p class="notfound__code" aria-hidden="true">404</p>
+    <h1 class="notfound__title">页面走丢了</h1>
+    <p class="notfound__desc">你访问的页面不存在，或已被移动。</p>
+    <a class="btn btn--primary" href="{{ .Site.Home.RelPermalink }}">回到首页 <span class="arrow">→</span></a>
+</div>
+{{- end -}}

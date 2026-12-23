@@ -1,0 +1,66 @@
+{{- /*
+文件职责：首页。
+结构：Hero（逐字浮现 + 滚动视差 + 身份标签）→ 精选项目 → 精选文章。
+*/ -}}
+{{- define "main" -}}
+{{- $profile := .Site.Params.profile -}}
+{{- $headline := $profile.headline | default .Site.Title -}}
+
+{{- /* ---------- Hero ---------- */ -}}
+<section class="hero" id="top">
+    <div class="container hero__inner">
+        <p class="hero__eyebrow" data-reveal>Portfolio · Blog · {{ now.Format "2006" }}</p>
+
+        <h1 class="hero__title" aria-label="{{ $headline }}">
+            {{- range $i, $c := split $headline "" -}}
+            <span class="ch" aria-hidden="true" style="--d:{{ mul $i 45 }}ms">{{ if eq $c " " }}&nbsp;{{ else }}{{ $c
+                }}{{ end }}</span>
+            {{- end -}}
+        </h1>
+
+        <p class="hero__lede" data-reveal>{{ $profile.lede }}</p>
+
+        <ul class="hero__tags" data-reveal>
+            {{- range $profile.identity }}
+            <li class="chip">{{ . }}</li>
+            {{- end }}
+        </ul>
+
+        <div class="hero__cta" data-reveal>
+            <a class="btn btn--primary" href="#projects">查看作品 <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="{{ "/posts/" | relLangURL }}">阅读文章</a>
+        </div>
+    </div>
+</section>
+
+{{- /* ---------- 精选项目 ---------- */ -}}
+<section class="section" id="projects">
+    <div class="container">
+        <div class="section__head" data-reveal>
+            <h2 class="section__title">精选项目</h2>
+            <span class="section__count">{{ len hugo.Data.projects }}</span>
+        </div>
+        <div class="projects">
+            {{- range hugo.Data.projects }}
+            {{- partial "project-card.html" . }}
+            {{- end }}
+        </div>
+    </div>
+</section>
+
+{{- /* ---------- 精选文章 ---------- */ -}}
+{{- $posts := where .Site.RegularPages "Type" "posts" -}}
+<section class="section" id="writing">
+    <div class="container">
+        <div class="section__head" data-reveal>
+            <h2 class="section__title">近期文章</h2>
+            <a class="section__more link" href="{{ "/posts/" | relLangURL }}">全部文章 <span class="arrow">→</span></a>
+        </div>
+        <div class="writing">
+            {{- range first 5 $posts }}
+            {{- partial "article-card.html" . }}
+            {{- end }}
+        </div>
+    </div>
+</section>
+{{- end -}}

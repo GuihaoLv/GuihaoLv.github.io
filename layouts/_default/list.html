@@ -1,0 +1,29 @@
+{{- /*
+文件职责：列表页（统一处理章节列表 / 标签归档 / 标签详情）。
+- taxonomy：展示所有标签词条
+- term / section：展示文章列表（含分页）
+*/ -}}
+{{- define "main" -}}
+<div class="container container--narrow page-list">
+    <header class="page__header">
+        <h1 class="page__title" data-reveal>{{ .Title }}</h1>
+        {{- with .Content }}<div class="page__desc prose">{{ . }}</div>{{- end }}
+    </header>
+
+    {{- if eq .Kind "taxonomy" }}
+    <ul class="terms">
+        {{- range .Data.Terms.Alphabetical }}
+        <li><a class="term" href="{{ .Page.Permalink }}" data-reveal>{{ .Page.Title }} <span class="term__count">{{
+                    .Count }}</span></a></li>
+        {{- end }}
+    </ul>
+    {{- else }}
+    <div class="post-list">
+        {{- range .Paginator.Pages }}
+        {{- partial "article-card.html" . }}
+        {{- end }}
+    </div>
+    {{- partial "pagination.html" . }}
+    {{- end }}
+</div>
+{{- end -}}

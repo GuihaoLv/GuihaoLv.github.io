@@ -1,0 +1,45 @@
+{{- /*
+文件职责：全站 HTML 骨架（baseof）。
+定义 <html>/
+
+<head>/
+
+<body> 的通用结构，引入 head、顶部导航、页脚与全局 JS，
+    并通过 {{ block "main" . }} 让首页 / 列表 / 文章 / 404 各自填充主体内容。
+    */ -}}
+    <!DOCTYPE html>
+    <html lang="{{ .Site.Language.Locale | default "zh-cn" }}">
+
+    <head>
+        {{- partial "head.html" . -}}
+    </head>
+
+    <body id="top">
+        <div class="bg-scene" aria-hidden="true">
+            <div class="bg-scene__spot bg-scene__spot--a"></div>
+            <div class="bg-scene__spot bg-scene__spot--b"></div>
+            <div class="bg-scene__spot bg-scene__spot--cursor"></div>
+            <div class="bg-scene__grid"></div>
+        </div>
+        <div class="scroll-progress" aria-hidden="true"></div>
+
+        <a class="skip-link" href="#main">跳到正文</a>
+        {{- partial "header.html" . -}}
+
+        <main id="main" class="main">
+            {{- block "main" . }}{{ end -}}
+        </main>
+
+        {{- partial "footer.html" . -}}
+
+        <a class="back-to-top" href="#top" aria-label="回到顶部">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </a>
+
+        {{- $js := resources.Get "js/main.js" -}}
+        {{- if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end -}}
+        <script src="{{ $js.RelPermalink }}" {{ if hugo.IsProduction }} integrity="{{ $js.Data.Integrity }}" {{ end }}
+            defer></script>
+    </body>
+
+    </html>

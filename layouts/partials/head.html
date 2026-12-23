@@ -1,0 +1,64 @@
+{{- /*
+文件职责：
+
+<head> 元数据。
+    负责：标题/描述/canonical、字体加载优化（preconnect + display=swap）、
+    主题初始化脚本（无 FOUC 闪烁）、main.css 引入（生产环境压缩 + 指纹）、
+    Open Graph / Twitter Card 以及 JSON-LD 结构化数据。
+    */ -}}
+    {{- $siteTitle := .Site.Title -}}
+    {{- $pageTitle := cond .IsHome $siteTitle (printf "%s · %s" .Title $siteTitle) -}}
+    {{- $desc := .Site.Params.description -}}
+    {{- if .Params.description -}}
+    {{- $desc = .Params.description -}}
+    {{- else if and .IsPage .Summary -}}
+    {{- $desc = .Summary -}}
+    {{- end -}}
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $desc | plainify | truncate 160 }}">
+    <meta name="author" content="{{ .Site.Params.author.name | default $siteTitle }}">
+    <meta name="theme-color" content="#0b0b09">
+    <meta name="color-scheme" content="dark light">
+    <link rel="canonical" href="{{ .Permalink }}">
+    {{ with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ $siteTitle }}">{{ end }}
+
+    {{- /* 主题初始化：先于 CSS 执行避免 FOUC，同时挂 js 类用于动画降级 */ -}}
+    <script>
+        (function () { var d = document.documentElement; d.classList.add('js'); var t = null; try { t = localStorage.getItem('theme') } catch (e) { } var m = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches; d.setAttribute('data-theme', t || (m ? 'light' : 'dark')); })();
+    </script>
+
+    {{- /* 字体：仅加载两个拉丁字体，中文走系统字体栈（零加载成本） */ -}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    {{- /* 样式：生产环境 minify + fingerprint 做缓存指纹 */ -}}
+    {{- $css := resources.Get "css/main.css" -}}
+    {{- if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end -}}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" {{ if hugo.IsProduction }}
+        integrity="{{ $css.Data.Integrity }}" {{ end }}>
+
+    {{- /* Open Graph */ -}}
+    <meta property="og:site_name" content="{{ $siteTitle }}">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $desc | plainify | truncate 160 }}">
+    <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    {{ with .Params.cover }}
+    <meta property="og:image" content="{{ . | absURL }}">{{ end }}
+
+    {{- /* Twitter Card */ -}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $pageTitle }}">
+    <meta name="twitter:description" content="{{ $desc | plainify | truncate 160 }}">
+    {{ with .Params.cover }}
+    <meta name="twitter:image" content="{{ . | absURL }}">{{ end }}
+
+    {{- /* JSON-LD 结构化数据 */ -}}
+    {{- partial "schema.html" . -}}

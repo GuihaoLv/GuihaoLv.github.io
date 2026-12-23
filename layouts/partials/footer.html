@@ -1,0 +1,11 @@
+{{- /*
+文件职责：页脚。
+版权署名 + 返回顶部链接。
+*/ -}}
+<footer class="site-footer">
+    <div class="container footer__inner">
+        <p class="footer__text">© {{ now.Format "2006" }} {{ .Site.Params.author.name | default .Site.Title }} · Built
+            with <a class="link" href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a></p>
+        <a class="footer__top link" href="#top">回到顶部 <span class="arrow">↑</span></a>
+    </div>
+</footer>

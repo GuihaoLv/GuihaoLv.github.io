@@ -1,0 +1,40 @@
+{{- /*
+文件职责：单个项目卡片（可展开）。
+使用原生 <details>/<summary> 实现展开，无需 JS；
+        含截图位、项目名、一句话价值、技术标签、链接按钮。
+        */ -}}
+        <article class="project" data-reveal>
+            <details class="project__details">
+                <summary class="project__summary">
+                    <div class="project__media">
+                        {{- if .image }}
+                        <img src="{{ .image }}" alt="{{ .name }} 截图" loading="lazy" decoding="async">
+                        {{- else }}
+                        <div class="project__placeholder" aria-hidden="true">{{ .name | truncate 1 "" }}</div>
+                        {{- end }}
+                    </div>
+
+                    <div class="project__body">
+                        <h3 class="project__name">{{ .name }}</h3>
+                        <p class="project__value">{{ .value }}</p>
+                        {{- with .tech }}
+                        <ul class="project__tech">
+                            {{- range . }}<li class="tag">{{ . }}</li>{{- end }}
+                        </ul>
+                        {{- end }}
+                    </div>
+
+                    <span class="project__toggle" aria-hidden="true"></span>
+                </summary>
+
+                <div class="project__detail">
+                    <p class="project__desc">{{ .desc }}</p>
+                    <div class="project__links">
+                        {{- if .link }}<a class="btn btn--primary" href="{{ .link }}" target="_blank"
+                            rel="noopener">访问项目 <span class="arrow">→</span></a>{{- end }}
+                        {{- if .repo }}<a class="btn btn--ghost" href="{{ .repo }}" target="_blank"
+                            rel="noopener">查看源码</a>{{- end }}
+                    </div>
+                </div>
+            </details>
+        </article>

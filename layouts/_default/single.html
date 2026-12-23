@@ -1,0 +1,51 @@
+{{- /*
+文件职责：文章详情页。
+大字标题 + 阅读时长估算 + 正文排版 + 上一篇/下一篇导航 + 相关推荐。
+若页面类型不是 posts（如关于/简历页），则渲染为极简单页。
+*/ -}}
+{{- define "main" -}}
+{{- if eq .Type "posts" -}}
+
+<article class="post">
+    <header class="post__header container container--narrow">
+        <a class="post__back link" href="{{ "/posts/" | relLangURL }}"><span class="arrow">←</span> 返回文章</a>
+        <h1 class="post__title" data-reveal>{{ .Title }}</h1>
+        <div class="post__meta" data-reveal>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>{{ .ReadingTime }} 分钟阅读</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>{{ .WordCount }} 字</span>
+        </div>
+        {{- with .Params.tags }}
+        <ul class="post__tags" data-reveal>
+            {{- range . }}<li class="tag"><a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">{{ . }}</a></li>{{-
+            end }}
+        </ul>
+        {{- end }}
+    </header>
+
+    <div class="post__content container container--narrow prose" data-reveal>
+        {{ .Content }}
+    </div>
+
+    <footer class="post__footer container container--narrow">
+        {{ partial "post-nav.html" . }}
+    </footer>
+</article>
+
+{{- partial "related.html" . -}}
+
+{{- else -}}
+
+<article class="page container container--narrow">
+    <header class="page__header">
+        <h1 class="page__title" data-reveal>{{ .Title }}</h1>
+    </header>
+    <div class="page__content prose" data-reveal>
+        {{ .Content }}
+    </div>
+</article>
+
+{{- end -}}
+{{- end -}}

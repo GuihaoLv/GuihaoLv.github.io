@@ -21,17 +21,27 @@ outputs:
   home:
     - HTML
     - RSS
-    - JSON
 
 params:
   env: production
-  defaultTheme: auto
-  ShowReadingTime: true
-  ShowCodeCopyButtons: true
-  ShowToc: true
-  homeInfoParams:
-    Title: 你好，我是 GuihaoLv 👋
-    Content: 欢迎来到我的个人博客，记录技术与生活。
+  description: "GuihaoLv 的个人博客与作品集——记录技术、设计与思考。"
+
+  author:
+    name: GuihaoLv
+    jobTitle: 软件工程师
+    description: "全栈工程师，专注前端工程、系统设计与性能优化。"
+
+  # 首页 Hero 文案与身份标签（结构化数据亦复用）
+  profile:
+    headline: "用代码与审美，构建经得起时间的东西。"
+    lede: "你好，我是 GuihaoLv，一名全栈工程师。这里记录我的作品、技术思考与对性能与设计的执着。"
+    identity:
+      - 全栈工程师
+      - 前端 · React / Vue
+      - 性能优化
+      - 开源贡献者
+    social:
+      - "https://github.com/guihaolv"
 
 markup:
   goldmark:

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "示例项目 · 实时协作白板",
+    "value": "低延迟多人协作画布，WebSocket + CRDT 保证 50ms 内同步。",
+    "tech": ["TypeScript", "React", "CRDT", "WebSocket"],
+    "desc": "一个面向远程团队的可视化协作工具。核心挑战在于多人并发编辑时的冲突合并与离线下重放，最终通过 CRDT 数据结构与乐观并发控制实现零冲突、零丢帧的协作体验。",
+    "link": "https://example.com",
+    "repo": "https://github.com/guihaolv"
+  },
+  {
+    "name": "示例项目 · 组件库与设计系统",
+    "value": "一套 40+ 组件的企业级设计系统，覆盖设计令牌、主题与无障碍。",
+    "tech": ["Vue 3", "Vite", "Storybook", "WCAG 2.1"],
+    "desc": "从设计令牌出发构建的组件基础设施，统一了色彩、字号与间距节奏，内置深浅主题与完整的键盘可达性支持，被多个内部业务线复用。",
+    "link": "https://example.com",
+    "repo": "https://github.com/guihaolv"
+  },
+  {
+    "name": "示例项目 · 博客引擎",
+    "value": "以性能为第一优先的静态博客，Lighthouse 四项满分。",
+    "tech": ["Hugo", "CSS", "Vanilla JS", "CLI"],
+    "desc": "本项目。以 Hugo 为骨架、纯手写 CSS 与不到 100 行的原生 JS，实现首屏零阻塞渲染与滚动驱动动效，核心性能指标均维持在 95 分以上。",
+    "link": "https://example.com",
+    "repo": "https://github.com/guihaolv"
+  }
+]

@@ -1,0 +1,14 @@
+{{- /*
+文件职责：代码块渲染钩子。
+为每个代码块生成统一容器：语言标签 + 复制按钮 + 语法高亮（Chroma）。
+复制动作由 main.js 绑定。
+*/ -}}
+{{- $lang := .Type | default "text" -}}
+{{- $result := transform.HighlightCodeBlock . -}}
+<div class="codeblock" data-lang="{{ $lang }}">
+    <div class="codeblock__bar">
+        <span class="codeblock__lang">{{ $lang }}</span>
+        <button class="codeblock__copy" type="button" aria-label="复制代码">复制</button>
+    </div>
+    {{ $result.Wrapped }}
+</div>

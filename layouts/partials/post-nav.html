@@ -1,0 +1,22 @@
+{{- /*
+文件职责：文章底部「上一篇 / 下一篇」导航。
+*/ -}}
+<nav class="post-nav" aria-label="文章导航">
+    {{- with .PrevInSection }}
+    <a class="post-nav__item post-nav__item--prev" href="{{ .Permalink }}">
+        <span class="post-nav__label"><span class="arrow">←</span> 上一篇</span>
+        <span class="post-nav__title">{{ .Title }}</span>
+    </a>
+    {{- else }}
+    <span class="post-nav__item post-nav__item--empty"></span>
+    {{- end }}
+
+    {{- with .NextInSection }}
+    <a class="post-nav__item post-nav__item--next" href="{{ .Permalink }}">
+        <span class="post-nav__label">下一篇 <span class="arrow">→</span></span>
+        <span class="post-nav__title">{{ .Title }}</span>
+    </a>
+    {{- else }}
+    <span class="post-nav__item post-nav__item--empty"></span>
+    {{- end }}
+</nav>

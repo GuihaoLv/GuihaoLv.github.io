@@ -1,0 +1,14 @@
+{{- /*
+文件职责：文章列表条目（编辑部节奏排版）。
+大标题 + 错落日期 + 标签，悬停下划线 + 箭头位移。
+*/ -}}
+<article class="article-card" data-reveal>
+    <a class="article-card__link" href="{{ .Permalink }}">
+        <span class="article-card__meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+            {{- with .Params.tags }}<span class="article-card__tags">{{ delimit . " · " }}</span>{{- end }}
+        </span>
+        <h3 class="article-card__title">{{ .Title }}</h3>
+        <span class="article-card__arrow" aria-hidden="true">↗</span>
+    </a>
+</article>
